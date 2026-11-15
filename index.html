@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المرجع الشامل لنظام البكالوريا والمشروع البحثي | م. محمد محمود شاهين</title>
+  <meta name="description" content="المرجع الشامل للطلاب وأولياء الأمور والمعلمين في نظام البكالوريا المصرية ومشروع البرمجة والذكاء الاصطناعي - المهندس محمد محمود شاهين، إدارة قلين التعليمية، مدرسة الشهيد أحمد صلاح الدين مالك الثانوية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #030614;
+      --bg-navy: #070d24;
+      --glass-bg: rgba(12, 20, 48, 0.76);
+      --neon-purple: #8b5cf6;
+      --neon-violet: #c084fc;
+      --electric-blue: #06b6d4;
+      --electric-sky: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --shadow-glow: 0 0 35px rgba(139, 92, 246, 0.22), 0 0 60px rgba(6, 182, 212, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.85;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Neural & Volumetric Background */
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .volumetric-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.42;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 460px; height: 460px; background: radial-gradient(circle, rgba(139,92,246,0.55), transparent 70%); top: -120px; right: -100px; }
+    .orb-2 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(6,182,212,0.45), transparent 70%); bottom: -150px; left: -120px; animation-delay: -6s; }
+    .orb-3 { width: 340px; height: 340px; background: radial-gradient(circle, rgba(59,130,246,0.35), transparent 70%); top: 45%; left: 35%; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -40px) scale(1.12); }
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(5, 10, 28, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-mini img {
+      width: 44px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--electric-blue);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-text strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+    }
+
+    .brand-mini-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-icon:hover {
+      transform: translateY(-2px);
+      border-color: var(--electric-sky);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-wa-top {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(6, 182, 212, 0.22));
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    .btn-print-top {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.25));
+      border-color: rgba(139, 92, 246, 0.55);
+    }
+
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.25));
+      color: #fff;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .hamburger-btn span {
+      width: 19px;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 3px;
+    }
+
+    .reading-progress {
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--electric-blue), var(--neon-purple), #ec4899);
+      box-shadow: 0 0 10px var(--electric-blue);
+      transition: width 0.3s ease;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 16, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -390px;
+      width: 360px;
+      max-width: 90vw;
+      height: 100vh;
+      z-index: 1200;
+      background: rgba(8, 13, 34, 0.96);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow: -15px 0 50px rgba(0, 0, 0, 0.7);
+      transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .drawer.open { right: 0; }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+    .drawer-header h3 { font-size: 1rem; color: var(--electric-sky); }
+
+    .close-drawer {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-nav { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: right;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.2));
+      border-color: var(--electric-sky);
+      color: #fff;
+    }
+
+    .drawer-badge {
+      width: 25px; height: 25px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--electric-sky);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .drawer-mode-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 92px 18px 60px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(145deg, rgba(12, 20, 50, 0.88), rgba(7, 11, 30, 0.94));
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      border-radius: 28px;
+      padding: 38px 32px;
+      box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .holo-avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 900px;
+    }
+
+    .holo-frame {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      border-radius: 28px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--electric-blue), var(--neon-purple), #ec4899, var(--electric-sky));
+      box-shadow: 0 0 35px rgba(6, 182, 212, 0.45), 0 0 70px rgba(139, 92, 246, 0.35);
+      transition: transform 0.4s ease;
+    }
+
+    .holo-frame:hover { transform: rotateY(-7deg) rotateX(5deg) scale(1.03); }
+
+    .holo-frame img {
+      width: 100%;
+      height: 125%;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+      background: #0b132b;
+    }
+
+    .holo-status {
+      margin-top: 12px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--electric-sky);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.2));
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.6rem, 3.1vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #ffffff 10%, #7dd3fc 55%, #c084fc 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--electric-sky);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .link-chip:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--electric-sky);
+      transform: translateY(-2px);
+    }
+
+    .phones-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 15px;
+      background: rgba(4, 9, 26, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .phone-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .phone-item.wa-featured {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.24));
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      color: #a7f3d0;
+    }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--neon-purple), var(--electric-blue));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+      transition: 0.25s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-secondary:hover { background: rgba(56, 189, 248, 0.2); }
+
+    /* Mode Switch Bar */
+    .mode-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(12, 20, 48, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Quick Chapter Index Cards */
+    .toc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .toc-card {
+      background: var(--glass-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 15px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.24s ease;
+      text-align: right;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .toc-card:hover,
+    .toc-card.active {
+      border-color: var(--electric-sky);
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.22), rgba(6, 182, 212, 0.15));
+      transform: translateY(-3px);
+    }
+
+    .toc-card .ch-num { font-size: 0.72rem; font-weight: 800; color: var(--electric-sky); display: block; margin-bottom: 2px; }
+    .toc-card .ch-title { font-size: 0.88rem; font-weight: 800; display: block; }
+
+    /* E-Book Chapters */
+    .ebook-chapter {
+      display: none;
+      background: rgba(9, 15, 38, 0.86);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      border-radius: 26px;
+      padding: 34px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .ebook-chapter.active { display: block; }
+    body.show-all-mode .ebook-chapter { display: block; }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--electric-sky);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .chapter-header h2 { font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 900; color: #fff; }
+
+    .chapter-author-stamp {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      font-size: 0.78rem;
+    }
+
+    .chapter-author-stamp img {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--neon-purple);
+    }
+
+    .ebook-chapter h3 { font-size: 1.16rem; font-weight: 800; color: var(--electric-sky); margin: 24px 0 10px; }
+    .ebook-chapter h4 { font-size: 1rem; font-weight: 800; color: var(--neon-violet); margin: 16px 0 8px; }
+    .ebook-chapter p { color: var(--text-soft); margin-bottom: 12px; font-size: 0.96rem; }
+    .ebook-chapter ul, .ebook-chapter ol { margin: 8px 22px 16px 0; color: var(--text-soft); }
+    .ebook-chapter li { margin-bottom: 7px; }
+
+    .callout-box {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-right: 4px solid var(--electric-sky);
+      margin: 16px 0;
+    }
+    .callout-box.warn { background: rgba(245, 158, 11, 0.09); border-color: rgba(245, 158, 11, 0.35); border-right-color: var(--warning); }
+    .callout-box.purple { background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.38); border-right-color: var(--neon-purple); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .glass-card strong { color: #fff; display: block; margin-bottom: 5px; font-size: 0.98rem; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.88rem; }
+    th {
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.24));
+      color: #fff; font-weight: 800; padding: 11px 13px; text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    td { padding: 10px 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: var(--text-soft); vertical-align: top; }
+
+    /* Code Blocks */
+    .code-box {
+      position: relative;
+      margin: 16px 0;
+      border-radius: 16px;
+      background: #020510;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      overflow: hidden;
+    }
+    .code-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .code-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--electric-sky); font-weight: 600; }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe; font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .copy-btn.copied { background: rgba(16, 185, 129, 0.28); border-color: var(--success); color: #a7f3d0; }
+    .code-box pre {
+      direction: ltr; text-align: left; padding: 16px;
+      overflow-x: auto; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem; line-height: 1.6; color: #e2e8f0;
+    }
+
+    /* Calculator & Checklist */
+    .calc-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 54, 0.85), rgba(8, 12, 32, 0.9));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px; padding: 20px; margin: 20px 0;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+    .calc-field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-soft); margin-bottom: 5px; }
+    .calc-field input {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(2, 6, 23, 0.85); color: #fff;
+      font-family: inherit; font-size: 0.92rem; font-weight: 700;
+    }
+    .calc-result {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 13px 16px; border-radius: 14px;
+      background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(56, 189, 248, 0.4); font-weight: 800;
+    }
+
+    .checklist-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 9px; cursor: pointer;
+    }
+    .checklist-item input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--electric-blue); }
+    .checklist-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 10px;
+      padding: 13px 16px;
+    }
+    .faq-item strong { color: var(--electric-sky); display: block; margin-bottom: 4px; font-size: 0.96rem; }
+
+    /* Persistent Subtle Author Footer per Chapter */
+    .chapter-expert-footer {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.16), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px;
+    }
+    .expert-mini-profile { display: flex; align-items: center; gap: 13px; }
+    .expert-mini-profile img {
+      width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--electric-sky);
+    }
+    .expert-mini-profile h4 { margin: 0 0 2px; color: #fff; font-size: 0.96rem; }
+    .expert-mini-profile p { margin: 0; font-size: 0.8rem; color: var(--text-soft); }
+
+    .expert-wa-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 0.85rem;
+    }
+
+    .chapter-nav-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    body.show-all-mode .chapter-nav-bar { display: none; }
+
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.1);
+      color: #fff; font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { background: linear-gradient(135deg, var(--neon-purple), var(--electric-blue)); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .floating-wa {
+      position: fixed; bottom: 20px; left: 20px; z-index: 950;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 17px; border-radius: 999px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: #fff; text-decoration: none; font-weight: 800; font-size: 0.86rem;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.45);
+    }
+
+    .site-footer {
+      max-width: 1160px; margin: 20px auto 40px; padding: 22px 18px;
+      text-align: center; color: var(--text-muted); font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Print-Only Elements */
+    .print-watermark, .print-running-footer, .print-toc-page { display: none; }
+
+    @media (max-width: 820px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .links-grid, .phones-bar, .hero-cta-row { justify-content: center; }
+      .ebook-chapter { padding: 22px 16px; }
+      .hide-sm { display: none; }
+    }
+
+    /* ============================================================
+       BULLETPROOF BLACK & WHITE PRINT MODE + WATERMARK ON ALL PAGES
+       ============================================================ */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 16mm 13mm 18mm 13mm;
+      }
+
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        background: transparent !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-text-fill-color: #000000 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.6 !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+
+      #neural-canvas, .volumetric-orb, .topbar, .drawer, .drawer-backdrop,
+      .mode-toolbar, .toc-strip, .chapter-nav-bar, .copy-btn, .floating-wa,
+      .hero-cta-row, .expert-wa-cta, .site-footer {
+        display: none !important;
+      }
+
+      .main-container {
+        display: block !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .hero-section {
+        display: block !important;
+        border: 2px solid #000 !important;
+        border-radius: 8px !important;
+        padding: 16px !important;
+        margin-bottom: 14px !important;
+        overflow: visible !important;
+        page-break-after: always;
+      }
+
+      .hero-content {
+        display: block !important;
+        text-align: center !important;
+      }
+
+      .holo-frame {
+        width: 135px !important;
+        height: 135px !important;
+        margin: 0 auto 10px !important;
+        border: 2px solid #000 !important;
+        padding: 3px !important;
+        border-radius: 10px !important;
+      }
+
+      img {
+        filter: grayscale(100%) contrast(115%) !important;
+      }
+
+      .print-toc-page {
+        display: block !important;
+        margin-top: 14px !important;
+        padding-top: 10px !important;
+        border-top: 1.5px dashed #000 !important;
+        text-align: right !important;
+      }
+
+      .ebook-stage {
+        display: block !important;
+        overflow: visible !important;
+      }
+
+      /* FORCE ALL 9 CHAPTERS TO RENDER SEQUENTIALLY IN PRINT */
+      .ebook-chapter,
+      .ebook-chapter.active {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        border: none !important;
+        border-top: 2px solid #000 !important;
+        border-radius: 0 !important;
+        padding: 10px 0 !important;
+        margin: 0 0 14px 0 !important;
+        overflow: visible !important;
+        page-break-before: always;
+      }
+
+      .cards-grid, .calc-grid {
+        display: block !important;
+      }
+
+      .glass-card, .callout-box, .chapter-expert-footer, .calc-panel, .faq-item,
+      .phones-bar, .link-chip, .phone-item {
+        display: block !important;
+        border: 1px solid #333 !important;
+        padding: 8px 10px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+      }
+
+      .link-chip, .phone-item {
+        display: inline-block !important;
+        margin: 3px !important;
+      }
+
+      .table-wrap {
+        overflow: visible !important;
+        border: 1px solid #000 !important;
+      }
+
+      table { min-width: 100% !important; width: 100% !important; border: 1px solid #000 !important; }
+      th, td { border: 1px solid #000 !important; padding: 5px 7px !important; font-size: 9pt !important; }
+      th { background: #e6e6e6 !important; }
+      tr, .checklist-item { break-inside: avoid; }
+
+      .code-box {
+        border: 1.5px solid #000 !important;
+        background: #f5f5f5 !important;
+        overflow: visible !important;
+        break-inside: avoid;
+      }
+      .code-toolbar { border-bottom: 1px solid #000 !important; background: #e8e8e8 !important; }
+      .code-box pre {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        font-size: 8.5pt !important;
+        overflow: visible !important;
+      }
+
+      /* Prominent Watermark Repeated on Every Printed Page */
+      .print-watermark {
+        display: flex !important;
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 9999 !important;
+        pointer-events: none !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+      }
+      .print-watermark-inner {
+        transform: rotate(-34deg) !important;
+        border: 3px dashed rgba(0, 0, 0, 0.16) !important;
+        padding: 16px 26px !important;
+        border-radius: 14px !important;
+      }
+      .print-watermark-inner strong {
+        display: block !important;
+        font-size: 22pt !important;
+        font-weight: 900 !important;
+        color: rgba(0, 0, 0, 0.13) !important;
+        -webkit-text-fill-color: rgba(0, 0, 0, 0.13) !important;
+      }
+      .print-watermark-inner span {
+        display: block !important;
+        font-size: 11.5pt !important;
+        font-weight: 800 !important;
+        color: rgba(0, 0, 0, 0.13) !important;
+        -webkit-text-fill-color: rgba(0, 0, 0, 0.13) !important;
+      }
+
+      .print-running-footer {
+        display: block !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        text-align: center !important;
+        font-size: 8.2pt !important;
+        font-weight: 700 !important;
+        border-top: 1px solid #000 !important;
+        padding-top: 3px !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="neural-canvas"></canvas>
+  <div class="volumetric-orb orb-1"></div>
+  <div class="volumetric-orb orb-2"></div>
+  <div class="volumetric-orb orb-3"></div>
+
+  <!-- Print Watermark & Running Footer -->
+  <div class="print-watermark" aria-hidden="true">
+    <div class="print-watermark-inner">
+      <strong>أكاديمية المهندس محمد محمود شاهين</strong>
+      <span>خبير البرمجة والذكاء الاصطناعي بالتربية والتعليم — إدارة قلين التعليمية</span>
+      <span>مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</span>
+      <span>واتساب الأكاديمية: 01043647668 | اتصال: 01029966799 - 01013077856</span>
+    </div>
+  </div>
+  <div class="print-running-footer">
+    المرجع الشامل للمشروع البحثي | إعداد: م. محمد محمود شاهين (إدارة قلين التعليمية - مدرسة الشهيد أحمد صلاح الدين مالك الثانوية) | واتساب: 01043647668 | 01029966799 - 01013077856
+  </div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini" onclick="scrollToHero()">
+        <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="المهندس محمد محمود شاهين" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230b132b%22/><text x=%2250%22 y=%2258%22 font-size=%2236%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22Arial%22>MS</text></svg>'" />
+        <div class="brand-mini-text">
+          <strong>م. محمد محمود شاهين</strong>
+          <span>خبير البرمجة والذكاء الاصطناعي — إدارة قلين التعليمية</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="btn-icon btn-wa-top" target="_blank" rel="noopener"
+           href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%AA%D9%83%D9%85%20%D8%AD%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D9%8A%20%D9%84%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.">
+          💬 <span class="hide-sm">واتساب الأكاديمية</span>
+        </a>
+        <button class="btn-icon btn-print-top" onclick="printPDF()" title="طباعة الكتاب كاملًا كملف PDF أبيض وأسود بعلامة مائية">
+          🖨️ <span class="hide-sm">طباعة / حفظ PDF</span>
+        </button>
+        <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="فتح فهرس الكتاب">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" id="readingProgress"></div>
+  </header>
+
+  <!-- Hamburger Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h3>📚 فهرس المرجع التفاعلي (9 فصول)</h3>
+      <button class="close-drawer" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <nav class="drawer-nav">
+      <button class="drawer-item" onclick="scrollToHero(); toggleDrawer(false)"><span class="drawer-badge">★</span> بطاقة الخبير والصفحة الرئيسية</button>
+      <button class="drawer-item active" data-ch="0" onclick="openChapter(0)"><span class="drawer-badge">1</span> دليل ولي الأمر: نظام البكالوريا</button>
+      <button class="drawer-item" data-ch="1" onclick="openChapter(1)"><span class="drawer-badge">2</span> المنهج الرسمي (7 وحدات – 23 درسًا)</button>
+      <button class="drawer-item" data-ch="2" onclick="openChapter(2)"><span class="drawer-badge">3</span> الضوابط الرسمية والـ 15 درجة</button>
+      <button class="drawer-item" data-ch="3" onclick="openChapter(3)"><span class="drawer-badge">4</span> الفريق، الاستبيان، والنزاهة</button>
+      <button class="drawer-item" data-ch="4" onclick="openChapter(4)"><span class="drawer-badge">5</span> الخطة الزمنية (14 أسبوعًا)</button>
+      <button class="drawer-item" data-ch="5" onclick="openChapter(5)"><span class="drawer-badge">6</span> هيكل البحث وسلم الـ 15 درجة</button>
+      <button class="drawer-item" data-ch="6" onclick="openChapter(6)"><span class="drawer-badge">7</span> مكتبة الـ 15 مشروعًا ذكيًا</button>
+      <button class="drawer-item" data-ch="7" onclick="openChapter(7)"><span class="drawer-badge">8</span> ورشة القوالب والأكواد الثلاثة</button>
+      <button class="drawer-item" data-ch="8" onclick="openChapter(8)"><span class="drawer-badge">9</span> العرض والـ FAQ وقائمة الفحص</button>
+    </nav>
+    <div class="drawer-mode-box">
+      <button class="btn-secondary" style="width:100%; justify-content:center;" onclick="toggleShowAllMode(); toggleDrawer(false);">
+        📖 تبديل وضع القراءة (فصل / الكل)
+      </button>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="printPDF()">
+        🖨️ طباعة الكتاب كاملًا PDF
+      </button>
+    </div>
+    <div class="drawer-footer">
+      <strong>أكاديمية م. محمد محمود شاهين</strong><br />
+      إدارة قلين التعليمية • مدرسة الشهيد أحمد صلاح الدين مالك الثانوية<br />
+      واتساب: 01043647668
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- HERO LANDING / PRINT COVER PAGE -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-content">
+        <div class="holo-avatar-wrap">
+          <div class="holo-frame">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="المهندس محمد محمود شاهين" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23070d24%22/><text x=%22100%22 y=%22115%22 font-size=%2264%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22Arial%22>MS</text></svg>'" />
+          </div>
+          <div class="holo-status"><span class="pulse-dot"></span> المرجع الشامل المحدّث 2026 / 2027</div>
+        </div>
+
+        <div>
+          <div class="hero-pill">🚀 نظام البكالوريا المصرية • الصف الثاني الثانوي • مسار الهندسة وعلوم الحاسب</div>
+          <h1 class="hero-title">المهندس محمد محمود شاهين</h1>
+          <div class="hero-subtitle">خبير البرمجة والذكاء الاصطناعي بالتربية والتعليم — إدارة قلين التعليمية | مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</div>
+          <p class="hero-desc">
+            المرجع التفاعلي المتكامل للطلاب وأولياء الأمور والمعلمين حول <strong>منظومة البكالوريا المصرية والمشروع البحثي لمادة البرمجة والذكاء الاصطناعي</strong>؛ يجمع بين الضوابط الوزارية الرسمية (القرار 150 لسنة 2026)، وخريطة المنهج الكامل، والقوالب البحثية والأكواد الجاهزة للتنفيذ.
+          </p>
+
+          <div class="links-grid">
+            <a class="link-chip" href="https://aiqureo.blogspot.com" target="_blank" rel="noopener">🎓 أكاديمي (AI-Qureo)</a>
+            <a class="link-chip" href="https://mhshahe.github.io/cv" target="_blank" rel="noopener">📄 السيرة الذاتية</a>
+            <a class="link-chip" href="https://mhshahe.github.io/tests" target="_blank" rel="noopener">📝 منصة اختباراتي</a>
+            <a class="link-chip" href="https://aicolen.blogspot.com" target="_blank" rel="noopener">🤖 منصتي (AI-Colen)</a>
+          </div>
+
+          <div class="phones-bar">
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">📱 للتواصل:</span>
+            <a class="phone-item wa-featured" target="_blank" rel="noopener"
+               href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%B9%D8%A8%D8%B1%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%20%D9%84%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D9%8A.">
+              💬 واتساب الأكاديمية: 01043647668
+            </a>
+            <a class="phone-item" href="tel:01029966799">📞 01029966799</a>
+            <a class="phone-item" href="tel:01013077856">📞 01013077856</a>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="openChapter(0)">📖 ابدأ التصفح من الفصل الأول</button>
+            <button class="btn-secondary" onclick="toggleDrawer(true)">☰ فهرس الـ 9 فصول</button>
+            <button class="btn-secondary" onclick="printPDF()">🖨️ طباعة الكتاب كاملًا PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Print-only Cover TOC -->
+      <div class="print-toc-page">
+        <h3>فهرس المرجع الشامل (9 فصول):</h3>
+        <ol style="margin-right:22px;">
+          <li>دليل ولي الأمر: نظام البكالوريا المصرية ومواد مسار الهندسة وعلوم الحاسب</li>
+          <li>خريطة المنهج الرسمي لمادة البرمجة والذكاء الاصطناعي (7 وحدات – 23 درسًا)</li>
+          <li>الضوابط الرسمية للمشروع البحثي (القرار الوزاري 150 لسنة 2026 والـ 15 درجة)</li>
+          <li>تكوين الفريق، تصميم الاستبيانات الميدانية، وميثاق النزاهة الأكاديمية</li>
+          <li>الخطة الزمنية الموحدة والمضبوطة (14 أسبوعًا: ديسمبر 2026 – مارس 2027)</li>
+          <li>هيكل التقرير النهائي وسلّم التقييم الاسترشادي</li>
+          <li>مكتبة المشاريع الذكية المقترحة (15 فكرة + جدول المقارنة)</li>
+          <li>ورشة القوالب المكتملة والأكواد الجاهزة (البرلمان والروابط + Python + Teachable Machine JS)</li>
+          <li>إستراتيجية المناقشة النهائية، بنك الأسئلة الشائعة (FAQ)، وقائمة الفحص</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- View Mode Bar -->
+    <div class="mode-toolbar">
+      <span style="font-size:0.88rem; color:var(--text-soft); font-weight:700;">📑 وضع تصفح الكتاب الإلكتروني:</span>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn-icon" id="modeToggleBtn" onclick="toggleShowAllMode()">📚 عرض جميع الفصول متصلة (أو فصلًا بفصل)</button>
+        <button class="btn-icon btn-print-top" onclick="printPDF()">🖨️ طباعة / حفظ الكل PDF (أبيض وأسود بعلامة مائية)</button>
+      </div>
+    </div>
+
+    <!-- Quick TOC Strip -->
+    <div class="toc-strip" id="tocStrip">
+      <button class="toc-card active" data-ch="0" onclick="openChapter(0)"><span class="ch-num">الفصل 01</span><span class="ch-title">دليل ولي الأمر والنظام</span></button>
+      <button class="toc-card" data-ch="1" onclick="openChapter(1)"><span class="ch-num">الفصل 02</span><span class="ch-title">خريطة المنهج (23 درسًا)</span></button>
+      <button class="toc-card" data-ch="2" onclick="openChapter(2)"><span class="ch-num">الفصل 03</span><span class="ch-title">الضوابط والـ 15 درجة</span></button>
+      <button class="toc-card" data-ch="3" onclick="openChapter(3)"><span class="ch-num">الفصل 04</span><span class="ch-title">الفريق والاستبيان والنزاهة</span></button>
+      <button class="toc-card" data-ch="4" onclick="openChapter(4)"><span class="ch-num">الفصل 05</span><span class="ch-title">الخطة الزمنية (14 أسبوعًا)</span></button>
+      <button class="toc-card" data-ch="5" onclick="openChapter(5)"><span class="ch-num">الفصل 06</span><span class="ch-title">هيكل البحث والتقييم</span></button>
+      <button class="toc-card" data-ch="6" onclick="openChapter(6)"><span class="ch-num">الفصل 07</span><span class="ch-title">مكتبة الـ 15 مشروعًا</span></button>
+      <button class="toc-card" data-ch="7" onclick="openChapter(7)"><span class="ch-num">الفصل 08</span><span class="ch-title">القوالب والأكواد الثلاثة</span></button>
+      <button class="toc-card" data-ch="8" onclick="openChapter(8)"><span class="ch-num">الفصل 09</span><span class="ch-title">المناقشة والـ FAQ والفحص</span></button>
+    </div>
+
+    <!-- ==================== CHAPTERS ==================== -->
+    <div class="ebook-stage">
+
+      <!-- CHAPTER 1: PARENTS GUIDE -->
+      <article class="ebook-chapter active" id="chapter-0">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 1 من 9 • دليل الأسرة والطالب</span>
+            <h2>دليل ولي الأمر: فهم نظام البكالوريا المصرية ومسار الهندسة وعلوم الحاسب</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <p>يحتاج ولي الأمر قبل أن يدعم ابنه في المشروع البحثي إلى صورة واضحة ومطمئنة عن نظام <strong>شهادة البكالوريا المصرية</strong> ومكانة مادة «البرمجة والذكاء الاصطناعي» فيه:</p>
+
+        <div class="cards-grid">
+          <div class="glass-card">
+            <strong>🎓 البكالوريا vs الثانوية العامة</strong>
+            المجموع الكلي في البكالوريا <strong>600 درجة</strong> (موزعة على الصفين الثاني والثالث الثانوي بواقع 400--200 درجة لكل صف)، وتتميز البكالوريا بوجود <b>فرصتين امتحانيتين</b> (يُحتسب للطالب المجموع الأعلى)، وتتكافأ تمامًا في تنسيق القبول الجامعي.
+          </div>
+          <div class="glass-card">
+            <strong>📚 مواد الصف الثاني (مسار الهندسة وعلوم الحاسب)</strong>
+            يدرس الطالب 3 مواد أساسية مشتركة: <b>اللغة العربية، اللغة الإنجليزية، التاريخ</b>، بالإضافة إلى مادة تخصصية اختيارية يختار فيها بين <b>«البرمجة والذكاء الاصطناعي» أو «الكيمياء»</b>.
+          </div>
+          <div class="glass-card">
+            <strong>📋 المواد خارج المجموع</strong>
+            <b>التربية الدينية</b> (يُشترط 70% للنجاح)، و<b>الثقافة المالية</b> (امتحان عملي بالمنصة + نظري ورقي وشهادة اجتياز للنظاميين)، و<b>التربية الرياضية</b> (تقييم عملي إجباري).
+          </div>
+        </div>
+
+        <div class="callout-box purple">
+          <strong>🚀 لماذا اختيار «البرمجة والذكاء الاصطناعي» قرار ذكي لابنك؟</strong>
+          <p style="margin-bottom:0;">
+            في الصف الثالث الثانوي ضمن مسار الهندسة وعلوم الحاسب، يدرس الطالب <b>الرياضيات المتقدمة والفيزياء المتقدمة</b> تمهيدًا لكليات الهندسة والحاسبات والذكاء الاصطناعي. اختيار «البرمجة والذكاء الاصطناعي» في الصف الثاني يمنح الطالب أساسًا عمليًا مبكرًا في كتابة الأكواد وتحليل البيانات والتفكير المنطقي، كما أن مشروعها البحثي يعتمد على الفهم والتطبيق لا على الحفظ والتكاليف المادية.
+          </p>
+        </div>
+
+        <h3>👨‍👩‍👦 كيف يتابع ولي الأمر ابنه في المشروع دون قلق أو إرهاق؟</h3>
+        <ul>
+          <li>تأكد من أن ابنك أنجز المشروع في موعده (ديسمبر – مارس) لأنه يمثل <strong>15 درجة</strong> مضمونة تساعده في تخطي شرط الـ <strong>60% من التقييمات</strong> اللازم لدخول امتحان الفرصة الأولى.</li>
+          <li>المشروع يُنفذ داخل المدرسة وبإمكاناتها، ولا يتطلب شراء أجهزة باهظة أو دفع مبالغ لمكاتب خارجية (بل إن شراء البحوث الجاهزة يضر الطالب عند المناقشة الشفهية).</li>
+          <li>شجّع ابنك على شرح فكرة مشروعه لك بالمنزل في 5 دقائق؛ فإذا فهمت الفكرة منه ببساطة فهذا دليل على جاهزيته لمناقشة اللجنة.</li>
+        </ul>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</h4>
+              <p>لأولياء الأمور بمركز قلين والمحافظة: يسعدني الإجابة عن أي استفسار يخص مسار ابنك ومستقبله بالبكالوريا.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%88%D9%84%D9%8A%20%D8%A3%D9%85%D8%B1%20%D8%B7%D8%A7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%20%D8%A7%D9%84%D8%A8%D9%83%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%A7%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%AA%D9%83%D9%85%20%D8%AD%D9%88%D9%84%20%D9%85%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.">💬 استشارة أولياء الأمور عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" disabled>← السابق</button>
+          <span>صفحة 1 من 9</span>
+          <button class="nav-btn" onclick="openChapter(1)">التالي: خريطة المنهج الرسمي →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 2: OFFICIAL CURRICULUM MAP -->
+      <article class="ebook-chapter" id="chapter-1">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 2 من 9 • الخريطة العلمية</span>
+            <h2>خريطة المنهج الرسمي للمادة (7 وحدات – 23 درسًا) وربطها بالمشروع</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <p>أصدرت وزارة التربية والتعليم ثلاثة كتب رسمية لمادة البرمجة والذكاء الاصطناعي للصف الثاني الثانوي (الجزء الأول، والجزء الثاني، وكتاب التقييمات والأداءات). يجب أن ينبثق المشروع البحثي من هذه الوحدات الـ 7 لا أن يكون بحثًا إنشائيًا عامًا:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الفصل الدراسي</th><th>الوحدة / الفصل الرسمي</th><th>الدروس الأساسية</th><th>أفكار مشاريع مرتبطة به</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الترم الأول</strong></td><td>1. تكنولوجيا المعلومات والمجتمع (4 دروس)</td><td>التحول الاجتماعي، آلية عمل AI، تطبيقاته اليومية، القضايا الأخلاقية والتحيز</td><td>تحليل أثر الذكاء الاصطناعي التعليمي وأخلاقياته</td></tr>
+              <tr><td><strong>الترم الأول</strong></td><td>2. الأمن السيبراني (3 دروس)</td><td>التشفير والمصادقة (HTTPS, 2FA)، أمان الشبكات (VPN, Firewall, Zero Trust)، إدارة المخاطر</td><td>كشف الروابط الاحتيالية وقياس الوعي الرقمي</td></tr>
+              <tr><td><strong>الترم الأول</strong></td><td>3. تطبيقات الويب (3 دروس)</td><td>البنية العامة لتطبيقات الويب، طرق الاتصال، أساسيات الواجهة الأمامية</td><td>برلمان المدرسة الرقمي / مساعد الأسئلة الشائعة</td></tr>
+              <tr><td><strong>الترم الأول</strong></td><td>4. تصميم الويب والوسائط (4 دروس)</td><td>الوسائط وخصائصها، تصميم المعلومات وتجربة المستخدم UX، تقييم المواقع، التحسين التكراري</td><td>تصميم لوحة ويب تفاعلية سهلة الاستخدام للمشروع</td></tr>
+              <tr><td><strong>الترم الثاني</strong></td><td>5. جمع البيانات وتنقيتها (3 دروس)</td><td>الجمع الأولي والثانوي وأخذ العينات، تنظيف البيانات والقيم المفقودة، البيانات المفتوحة وAPIs</td><td>تنظيف بيانات استهلاك أو استبيان ميداني</td></tr>
+              <tr><td><strong>الترم الثاني</strong></td><td>6. التحليل والتواصل (3 دروس)</td><td>الاستدلال الإحصائي، تحليل الانحدار وتقييمه، تصور البيانات المرئي</td><td>توقع استهلاك الكهرباء أو الازدحام المدرسي</td></tr>
+              <tr><td><strong>الترم الثاني</strong></td><td>7. التعلم الآلي والذكاء الاصطناعي (3 دروس)</td><td>التعلم الآلي (خاضع للإشراف/غير خاضع/معزز)، الشبكات العصبية والتعلم العميق، نماذج اللغة الكبيرة LLMs</td><td>مصنف النفايات بالصور أو نظام ريّ النباتات ببايثون</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>أكاديمية المهندس محمد محمود شاهين — منصة AI-Qureo ومنصة الاختبارات</h4>
+              <p>للتدريب العملي على وحدات المنهج الـ 7 وحل نماذج التقييمات، تصفح منصتنا التعليمية والاختبارات الإلكترونية.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B1%D8%A8%D8%B7%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%86%D8%A7%20%D8%A8%D9%88%D8%AD%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A.">💬 اسأل عن ربط المشروع بالمنهج</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(0)">← السابق</button>
+          <span>صفحة 2 من 9</span>
+          <button class="nav-btn" onclick="openChapter(2)">التالي: الضوابط والـ 15 درجة →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 3: OFFICIAL RULES & 15 MARKS -->
+      <article class="ebook-chapter" id="chapter-2">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 3 من 9 • القرار الوزاري 150 لسنة 2026</span>
+            <h2>الضوابط الرسمية للمشروع البحثي وحاسبة الـ 100 درجة</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="glass-card"><strong>📅 موعد البدء والعرض</strong>تبدأ الخطوات الأولى للمشروع رسميًا في <b>ديسمبر 2026</b> ويُعقد العرض الختامي في <b>مارس 2027</b> (ويمكن للفريق التخطيط المسبق من منتصف نوفمبر).</div>
+          <div class="glass-card"><strong>🏆 حقيقة الـ 15 درجة</strong>تُخصص للمشروع <b>15 درجة</b> فقط على مجمل المشروع (وليس 15 درجة لكل مرحلة)، ضمن سجل الأداءات والتقييمات البالغ 100 درجة.</div>
+          <div class="glass-card"><strong>♿ الدمج والمكفوفون</strong>لا تُحتسب درجة المشروع لطلاب الدمج والمكفوفين، وتُعاد توزيعها على بقية عناصر سجل التقييمات وفق توجيه المدرسة.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>عناصر سجل الأداءات والتقييمات (100 درجة)</th><th>الدرجة</th><th>شرط الأمان لدخول الامتحان</th></tr></thead>
+            <tbody>
+              <tr><td><strong>المشروع البحثي التطبيقي للمادة</strong></td><td><strong>15 درجة</strong></td><td rowspan="5" style="vertical-align:middle;"><strong>يشترط تحقيق 60% على الأقل</strong> من إجمالي درجات التقييمات والأداءات لدخول امتحان الفرصة الأولى.</td></tr>
+              <tr><td>التقييم الأسبوعي المستمر</td><td>20 درجة</td></tr>
+              <tr><td>كراسة الواجب والأداء الصفي</td><td>15 درجة</td></tr>
+              <tr><td>السلوك والمواظبة</td><td>10 درجات</td></tr>
+              <tr><td>الاختباران الشهريان (الأول + الثاني)</td><td>40 درجة</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="calc-panel">
+          <h4 style="margin-top:0; color:#fff;">🧮 حاسبة سجل الأداءات التفاعلية (100 درجة)</h4>
+          <div class="calc-grid">
+            <div class="calc-field"><label>المشروع البحثي (من 15)</label><input type="number" id="cProj" min="0" max="15" value="14" oninput="calcRecord()" /></div>
+            <div class="calc-field"><label>التقييم الأسبوعي (من 20)</label><input type="number" id="cWeek" min="0" max="20" value="16" oninput="calcRecord()" /></div>
+            <div class="calc-field"><label>الواجب والحصة (من 15)</label><input type="number" id="cHw" min="0" max="15" value="13" oninput="calcRecord()" /></div>
+            <div class="calc-field"><label>السلوك والمواظبة (من 10)</label><input type="number" id="cBeh" min="0" max="10" value="9" oninput="calcRecord()" /></div>
+            <div class="calc-field"><label>الاختباران الشهريان (من 40)</label><input type="number" id="cMon" min="0" max="40" value="30" oninput="calcRecord()" /></div>
+          </div>
+          <div class="calc-result" id="calcOutput">
+            <span>المجموع الحالي: 82 / 100</span>
+            <span style="color:#34d399;">✓ محقق لشرط الـ 60% لدخول امتحان الفرصة الأولى</span>
+          </div>
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — خبير البرمجة والذكاء الاصطناعي</h4>
+              <p>هل لديك أي استفسار حول احتساب الدرجات أو موقف طلاب الدمج والمنازل؟ تواصل مباشرة.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D8%B2%D9%8A%D8%B9%20%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%88%D8%B3%D8%AC%D9%84%20%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%D8%A7%D8%AA.">💬 استفسر عن الدرجات عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(1)">← السابق</button>
+          <span>صفحة 3 من 9</span>
+          <button class="nav-btn" onclick="openChapter(3)">التالي: الفريق والاستبيان والنزاهة →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4: TEAM, SURVEYS & INTEGRITY -->
+      <article class="ebook-chapter" id="chapter-3">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 4 من 9 • الأصول البحثية</span>
+            <h2>تكوين الفريق، تصميم الاستبيانات، وميثاق النزاهة الأكاديمية</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <h3>👥 تشكيل الفريق (3 – 5 طلاب)</h3>
+        <p>تكوين فريق من 3 إلى 5 طلاب تصور تنظيمي مقترح يُتفق عليه مع المعلم. يُنصح بتعيين: <b>قائد منسق، محلل مشكلة وبيانات، مطور تطبيق ونموذج، ومسؤول اختبار وتوثيق</b>، مع تسجيل مساهمة كل طالب في سجل أسبوعي ومشاركة الجميع في البرمجة والمناقشة.</p>
+
+        <h3>📝 صياغة السؤال البحثي والاستبيان الميداني السليم</h3>
+        <div class="callout-box">
+          <p><strong>مثال سؤال بحثي قابل للقياس:</strong> <em>«هل تساعد قائمة فحص من 4 علامات طلاب الصف الثاني على تمييز الروابط الاحتيالية في أمثلة تدريبية آمنة؟»</em></p>
+          <ul style="margin-bottom:0;">
+            <li>حدّدوا قبل الجمع ما ستقيسونه: عدد الإجابات الصحيحة <strong>قبل</strong> استخدام الأداة أو القائمة و<strong>بعدها</strong>.</li>
+            <li>استخدموا أسئلة قصيرة غير موحية، واجعلوا المشاركة طوعية.</li>
+            <li><strong>حماية الخصوصية:</strong> لا تجمعوا أسماء أو كلمات مرور أو أرقام هواتف أو روابط شخصية، وسجّلوا عدد الردود <b>الفعلية</b> لا المتوقعة.</li>
+            <li>الاستبيانات والمقابلات وسائل ممكنة للبحث الميداني وليست إلزامية إذا كان المشروع يعتمد على اختبار نموذج برمجي.</li>
+          </ul>
+        </div>
+
+        <h3>🛡️ قواعد النزاهة الأكاديمية الصارمة</h3>
+        <div class="callout-box warn">
+          <ul style="margin-bottom:0;">
+            <li><strong>لا تزوير لردود الاستبيان ولا اختلاق لنتائج اختبار</strong> لم تُجْرَ فعليًا.</li>
+            <li><strong>لا نسخ لبحث جاهز ولا تسليم نص أنتجه الذكاء الاصطناعي بالكامل</strong> بوصفه عمل الفريق.</li>
+            <li>يُسمح بالاستعانة بأدوات الذكاء الاصطناعي لتوليد أفكار أولية أو مراجعة اللغة، بشرط التحقق من كل معلومة، وتوثيق المصادر، وفهم كل رقم وكل قرار برمجي.</li>
+          </ul>
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</h4>
+              <p>هل تحتاج مراجعة أسئلة استبيان مشروعك أو التأكد من صياغة السؤال البحثي؟</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D9%86%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%A7%D9%84%D8%A8%D8%AD%D8%AB%D9%8A%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A8%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%81%D8%B1%D9%8A%D9%82%D9%86%D8%A7.">💬 مراجعة السؤال والاستبيان عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(2)">← السابق</button>
+          <span>صفحة 4 من 9</span>
+          <button class="nav-btn" onclick="openChapter(4)">التالي: الخطة الزمنية →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 5: TIMELINE -->
+      <article class="ebook-chapter" id="chapter-4">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 5 من 9 • إدارة الوقت</span>
+            <h2>الخطة الزمنية الموحدة (14 أسبوعًا: من التخطيط حتى مارس 2027)</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <p>تبدأ الخطوات الرسمية في <b>ديسمبر 2026</b> ويُعقد العرض في <b>مارس 2027</b> (ويمكن للفرق المتميزة التمهيد من 15 نوفمبر). الجدول الآتي خطة عمل مقترحة تضبط المسار دون تعارض مع إجازة نصف العام:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>الشهر والمرحلة</th><th>الأسابيع</th><th>المهام العملية للفريق</th><th>ما يتم تسليمه ومراجعته</th></tr></thead>
+            <tbody>
+              <tr><td><strong>تمهيد اختياري (نوفمبر)</strong></td><td>قبل الانطلاق</td><td>تكوين الفريق، قراءة الدليل، استعراض 3 أفكار ممكنة.</td><td>قائمة أفكار مبدئية.</td></tr>
+              <tr><td><strong>ديسمبر 2026: التأسيس</strong></td><td>1 – 4</td><td>اعتماد مشكلة واحدة، صياغة السؤال البحثي والفرضية، تحديد الأدوات، وتقسيم الأدوار.</td><td>مقترح مشروع (صفحة واحدة) + خطة أدوار.</td></tr>
+              <tr><td><strong>يناير 2027: البيانات والنموذج</strong></td><td>5 – 8</td><td>جمع البيانات وتنقيتها، تقسيمها (تدريب/تحقق/اختبار)، وبناء النسخة الأولية للبرنامج أو الأداة.</td><td>مجلد بيانات موثق + نسخة أولية تعمل + مسودة المقدمة والمنهجية.</td></tr>
+              <tr><td><strong>فبراير 2027: التطوير والاختبار</strong></td><td>9 – 12</td><td>بناء الواجهة، تجربة أمثلة جديدة لم تُستخدم في التدريب، حساب الدقة، تنفيذ تحسين ومقارنة النتائج قبل/بعد.</td><td>تطبيق مستقر + جدول اختبارات + مسودة التقرير الكامل.</td></tr>
+              <tr><td><strong>مارس 2027: التسليم والعرض</strong></td><td>13 – 14</td><td>توثيق القيود والمراجع، تجهيز نسخة احتياطية تعمل بدون إنترنت، والتدرب على العرض والمناقشة.</td><td>التقرير النهائي + العرض التقديمي + التشغيل الحي.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — إدارة قلين التعليمية</h4>
+              <p>هل تأخر فريقك في إحدى المراحل وتريد خطة إنقاذ سريعة قبل مارس؟ تواصل معي.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D9%86%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8%20%D8%A7%D9%84%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A%20%D9%84%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9.">💬 استشارة الجدول الزمني عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(3)">← السابق</button>
+          <span>صفحة 5 من 9</span>
+          <button class="nav-btn" onclick="openChapter(5)">التالي: هيكل البحث والتقييم →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6: REPORT STRUCTURE & RUBRIC -->
+      <article class="ebook-chapter" id="chapter-5">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 6 من 9 • التوثيق والتقييم</span>
+            <h2>هيكل التقرير النهائي وسلّم التقييم الاسترشادي (15 درجة)</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <p><strong>القاعدة العملية:</strong> يجب أن يجيب التقرير بوضوح عن 5 أسئلة: <em>ما المشكلة؟ ما الهدف؟ كيف عملتم؟ ماذا نفذتم؟ وما الدليل على النتيجة؟</em> وهذا هو التسلسل الموحد الموصى به:</p>
+
+        <div class="cards-grid">
+          <div class="glass-card"><strong>1. الغلاف والملخص</strong>عنوان المشروع، أسماء الفريق وأدوار كل طالب، الصف والمدرسة، وملخص تنفيذي يُكتب بعد الاختبار.</div>
+          <div class="glass-card"><strong>2. المقدمة والمشكلة والأهداف</strong>تعريف المشكلة ومن تتأثر بها، السؤال البحثي، الفرضية القابلة للاختبار، والأهداف المقاسة.</div>
+          <div class="glass-card"><strong>3. منهجية العمل والبيانات</strong>مصدر البيانات وطريقة جمعها وتنظيفها وتقسيمها، الاعتبارات الأخلاقية، والأدوات المستخدمة.</div>
+          <div class="glass-card"><strong>4. التنفيذ التقني</strong>مخطط النظام، وصف الواجهات، مقتطفات كود مشروحة (لا شفرة طويلة صماء)، وسجل التعديلات.</div>
+          <div class="glass-card"><strong>5. النتائج والحدود والتوصيات</strong>جداول ورسوم الاختبار الحقيقي، تفسير الأخطاء والإخفاقات، حدود النموذج، والتحسين المستقبلي.</div>
+          <div class="glass-card"><strong>6. المراجع والملاحق</strong>المراجع الفعلية وتواريخ الاطلاع، وأسئلة الاستبيان أو لقطات شاشة التشغيل.</div>
+        </div>
+
+        <h3>⚖️ سلّم التقييم الاسترشادي للـ 15 درجة (قابل للتعديل وفق تعليمات المدرسة)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>عنصر التقييم المقترح</th><th>الدرجة</th><th>ما يدل على استحقاق الدرجة كاملة</th></tr></thead>
+            <tbody>
+              <tr><td><strong>تحديد المشكلة والأهداف</strong></td><td>2</td><td>سؤال بحثي محدد، مستخدم مستهدف، وهدف قابل للاختبار والقياس.</td></tr>
+              <tr><td><strong>منهجية العمل وتوثيق البيانات</strong></td><td>3</td><td>مصادر موثقة، تنظيف وتقسيم سليم للبيانات، والتزام بالخصوصية.</td></tr>
+              <tr><td><strong>التنفيذ التقني والبرمجي</strong></td><td>4</td><td>نموذج يعمل فعليًا، كود منظم، وفهم عملي من كل طالب لقرارات التصميم.</td></tr>
+              <tr><td><strong>الاختبار والنتائج والحدود</strong></td><td>3</td><td>نتائج صادقة على أمثلة جديدة، تحليل أسباب الأخطاء، وعدم المبالغة.</td></tr>
+              <tr><td><strong>التقرير والعرض والمناقشة</strong></td><td>3</td><td>تقرير مكتمل التوثيق، عرض حي منضبط، وإجابات واثقة من جميع الأعضاء.</td></tr>
+              <tr><td><strong>المجموع الكلي</strong></td><td><strong>15 درجة</strong></td><td>تُرصد ضمن سجل الأداءات والتقييمات (100 درجة).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</h4>
+              <p>أرسل لي فهرس تقريرك أو مسودته لمراجعتها وفق معايير التقييم قبل التسليم النهائي.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%87%D9%8A%D9%83%D9%84%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%86%D8%A7.">💬 مراجعة التقرير عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(4)">← السابق</button>
+          <span>صفحة 6 من 9</span>
+          <button class="nav-btn" onclick="openChapter(6)">التالي: مكتبة الـ 15 مشروعًا →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 7: 15 SMART PROJECT IDEAS -->
+      <article class="ebook-chapter" id="chapter-6">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 7 من 9 • بنك الأفكار التطبيقية</span>
+            <h2>مكتبة الـ 15 مشروعًا ذكيًا (الرؤية الحاسوبية، اللغة، البيانات، والأمن)</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>فكرة المشروع</th><th>المجال التقني</th><th>المستوى</th><th>كيف يُختبر؟</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>مصنف النفايات الذكي</strong></td><td>رؤية حاسوبية</td><td>سهل</td><td>دقة تصنيف 4 فئات على صور اختبار منفصلة.</td></tr>
+              <tr><td>2</td><td><strong>مساعد الأسئلة الشائعة للمدرسة</strong></td><td>معالجة لغة طبيعية</td><td>سهل</td><td>دقة الرد من قاعدة معرفة مغلقة دون اختلاق.</td></tr>
+              <tr><td>3</td><td><strong>كاشف الروابط الاحتيالية</strong></td><td>أمن سيبراني + استبيان</td><td>سهل</td><td>تحسن إجابات الطلاب قبل/بعد قائمة الفحص.</td></tr>
+              <tr><td>4</td><td><strong>برلمان المدرسة الرقمي</strong></td><td>تصنيف نصوص / ويب</td><td>سهل</td><td>تصنيف 20 اقتراحًا افتراضيًا للجان المدرسة.</td></tr>
+              <tr><td>5</td><td><strong>مصنف الأسئلة حسب المادة</strong></td><td>معالجة لغة وتعلم آلي</td><td>متوسط</td><td>إدخال أسئلة عربية جديدة ومصفوفة الالتباس.</td></tr>
+              <tr><td>6</td><td><strong>لوحة متابعة استهلاك الكهرباء</strong></td><td>تحليل بيانات وانحدار</td><td>سهل–متوسط</td><td>مقارنة التوقع بالقراءات الفعلية الأسبوعية.</td></tr>
+              <tr><td>7</td><td><strong>نظام متابعة الحضور والتنبيه</strong></td><td>تطبيق ويب وتحليل</td><td>سهل</td><td>حساب نسب الغياب والتنبيه الآلي عند الحد.</td></tr>
+              <tr><td>8</td><td><strong>كاشف جودة أوراق النباتات</strong></td><td>رؤية حاسوبية</td><td>متوسط</td><td>اختبار صور بإضاءات وخلفيات مختلفة (توعوي).</td></tr>
+              <tr><td>9</td><td><strong>قارئ إشارات المرور التعليمية</strong></td><td>رؤية حاسوبية</td><td>متوسط</td><td>التعرف على 5–8 إشارات ورفض الصور الضبابية.</td></tr>
+              <tr><td>10</td><td><strong>مُعرّف الأدوات المعملية</strong></td><td>رؤية حاسوبية</td><td>متوسط</td><td>عرض اسم الأداة وإرشاد السلامة المرتبط بها.</td></tr>
+              <tr><td>11</td><td><strong>تحليل مشاعر النصوص العربية</strong></td><td>معالجة لغة طبيعية</td><td>متوسط</td><td>تصنيف جمل إيجابي/سلبي/محايد وتحليل الأخطاء.</td></tr>
+              <tr><td>12</td><td><strong>كاشف الأخبار التي تحتاج تحققًا</strong></td><td>لغة طبيعية وتفكير نقدي</td><td>متوسط</td><td>تنبيه المستخدم للتحقق من المصدر والتاريخ.</td></tr>
+              <tr><td>13</td><td><strong>مكتبة المدرسة الذكية (بحث دلالي)</strong></td><td>قواعد بيانات ونصوص</td><td>متوسط</td><td>إيجاد الكتب بالكلمات القريبة من عنوانها.</td></tr>
+              <tr><td>14</td><td><strong>توقع الازدحام أمام المقصف المدرسي</strong></td><td>تحليل بيانات وانحدار</td><td>متوسط</td><td>رسم بياني بأعداد مجمعة دون بيانات شخصية.</td></tr>
+              <tr><td>15</td><td><strong>تصنيف ري النباتات / فرز الصيانة / تلخيص الدروس</strong></td><td>تعلم آلي / نماذج لغة</td><td>متوسط–متقدم</td><td>اختبار دقة التصنيف أو مطابقة نقاط التلخيص.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box">
+          <strong>🏆 أفضل 3 اختيارات سريعة ومضمونة للتميز أمام اللجنة:</strong>
+          (1) <b>مصنف النفايات الذكي</b> للفرق التي تحب العرض البصري الحي، (2) <b>مساعد الأسئلة الشائعة أو برلمان المدرسة</b> للفرق المحبة للويب وJavaScript، (3) <b>كاشف الروابط الاحتيالية أو مصنف الأسئلة</b> لدمج البرمجة بالقياس الميداني.
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — خبير البرمجة والذكاء الاصطناعي</h4>
+              <p>أرسل لي ميول فريقك لأساعدك في اختيار الفكرة الأنسب وإعداد خطة تنفيذها.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D9%86%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B1%D8%B4%D9%8A%D8%AD%20%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%81%D8%B1%D9%8A%D9%82%D9%86%D8%A7.">💬 ترشيح فكرة مشروع عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(5)">← السابق</button>
+          <span>صفحة 7 من 9</span>
+          <button class="nav-btn" onclick="openChapter(7)">التالي: القوالب والأكواد الثلاثة →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 8: 3 FULL TEMPLATES & COPYABLE CODES -->
+      <article class="ebook-chapter" id="chapter-7">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 8 من 9 • الورشة التطبيقية</span>
+            <h2>ثلاثة قوالب مشاريع مكتملة بالأكواد الجاهزة للتنفيذ والتعديل</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <h3>🏛️ القالب الأول (البرمجة وتنظيم البيانات): مشروع «برلمان المدرسة الرقمي»</h3>
+        <div class="callout-box purple">
+          <p><strong>سؤال البحث:</strong> هل يستطيع نموذج تصنيف بسيط وضع معظم اقتراحات الطلاب الافتراضية في اللجنة المناسبة («الأنشطة»، «المكتبة»، «البيئة المدرسية») دون أن يصوت نيابة عن الطلاب؟</p>
+          <p style="margin-bottom:0;"><strong>خطة التنفيذ:</strong> (1) إعداد 20 اقتراحًا افتراضيًا قصيرًا خاليًا من الأسماء والهواتف (مثل: زيادة وقت استعارة الكتب)، (2) بناء برنامج يقرأ النص ويستخدم كلمات مفتاحية مع خيار «يحتاج مراجعة بشرية»، (3) مقارنة أدائه بأداة تصنيف نصوص إذا سمح المعلم، وكتابة جدول الأخطاء الفعلي.</p>
+        </div>
+
+        <h3>🐍 القالب الثاني (التعلم الآلي بلغة Python): نظام تصنيف احتياج ريّ النباتات</h3>
+        <p><strong>تنبيه علمي:</strong> الكود التالي نموذج تعليمي أولي بـ 20 عينة؛ لجعل البحث قويًا احرص على توسيع مجموعة البيانات (أو استخدام بيانات مفتوحة) وشرح مصفوفة الالتباس:</p>
+
+        <div class="code-box">
+          <div class="code-toolbar">
+            <span class="code-lang">Python • scikit-learn (DecisionTreeClassifier)</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
+          </div>
+<pre><code># تثبيت المكتبة عند الحاجة: pip install scikit-learn
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# بيانات تعليمية: [رطوبة التربة %، درجة الحرارة °م]
+X = [
+    [12, 35], [18, 32], [22, 29], [25, 34],
+    [15, 27], [28, 31], [20, 24], [30, 36],
+    [48, 28], [55, 31], [62, 26], [70, 33],
+    [45, 24], [58, 35], [75, 29], [52, 22],
+    [35, 30], [40, 27], [32, 34], [65, 23]
+]
+
+# 1 = يحتاج إلى ري ، 0 = لا يحتاج إلى ري
+y = [1, 1, 1, 1, 1, 1, 1, 1,
+     0, 0, 0, 0, 0, 0, 0, 0,
+     1, 0, 1, 0]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.30, random_state=42, stratify=y
+)
+
+model = DecisionTreeClassifier(max_depth=2, random_state=42)
+model.fit(X_train, y_train)
+
+predictions = model.predict(X_test)
+print("الدقة:", accuracy_score(y_test, predictions))
+print("مصفوفة الالتباس:\n", confusion_matrix(y_test, predictions))
+print(classification_report(
+    y_test, predictions,
+    target_names=["لا يحتاج إلى ري", "يحتاج إلى ري"],
+    zero_division=0
+))
+
+new_sample = [[26, 30]]
+result = model.predict(new_sample)[0]
+print("توقع المثال الجديد:", "يحتاج إلى ري" if result == 1 else "لا يحتاج إلى ري")</code></pre>
+        </div>
+
+        <h3>♻️ القالب الثالث (الرؤية الحاسوبية والويب): مشروع «مصنّف النفايات الذكي»</h3>
+        <p><strong>المجلدات والبيانات:</strong> اجمع 80–120 صورة لكل فئة (<code>dataset/plastic</code>, <code>paper</code>, <code>metal</code>, <code>glass</code>) بإضاءات وخلفيات متنوعة، واحذف الصور الضبابية أو المختلطة، ثم درّب النموذج على <b>Teachable Machine</b> وصدّره بصيغة <b>TensorFlow.js</b>، وقسّم الاختبار (70% تدريب، 15% تحقق، 15% اختبار نهائي):</p>
+
+        <div class="code-box">
+          <div class="code-toolbar">
+            <span class="code-lang">HTML • هيكل صفحة index.html</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
+          </div>
+<pre><code>&lt;input type="file" id="imageInput" accept="image/*" /&gt;
+&lt;img id="preview" alt="الصورة المختارة" style="max-width:280px;" /&gt;
+&lt;button id="predictButton"&gt;تحليل الصورة&lt;/button&gt;
+
+&lt;p id="result"&gt;&lt;/p&gt;
+&lt;p id="confidence"&gt;&lt;/p&gt;
+&lt;p id="tip"&gt;&lt;/p&gt;</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-toolbar">
+            <span class="code-lang">JavaScript • ربط النموذج ومنطق حد الثقة 60%</span>
+            <button class="copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
+          </div>
+<pre><code>const tips = {
+  plastic: "ضع البلاستيك في حاوية البلاستيك بعد تنظيفه وتفريغه.",
+  paper: "حافظ على الورق جافًا وضعه في حاوية الورق.",
+  metal: "افصل العلب المعدنية عن باقي المخلفات.",
+  glass: "تعامل مع الزجاج بحذر وضعه في الحاوية المخصصة."
+};
+
+let model;
+
+async function loadModel() {
+  model = await tmImage.load("./model/model.json", "./model/metadata.json");
+}
+
+async function predictImage() {
+  const image = document.getElementById("preview");
+  if (!model || !image.src) return alert("يرجى اختيار صورة أولًا!");
+
+  const predictions = await model.predict(image);
+  predictions.sort((a, b) => b.probability - a.probability);
+  showResult(predictions[0].className, predictions[0].probability);
+}
+
+function showResult(className, probability) {
+  const percent = Math.round(probability * 100);
+  const resultEl = document.getElementById("result");
+  const confEl = document.getElementById("confidence");
+  const tipEl = document.getElementById("tip");
+
+  if (percent &lt; 60) {
+    resultEl.textContent = "الصورة غير واضحة أو خارج الفئات المعروفة.";
+    confEl.textContent = `نسبة الثقة: ${percent}%`;
+    tipEl.textContent = "جرّب صورة أوضح وخلفية أبسط.";
+    return;
+  }
+  resultEl.textContent = `الفئة المتوقعة: ${className}`;
+  confEl.textContent = `نسبة الثقة: ${percent}%`;
+  tipEl.textContent = tips[className] || "لا توجد نصيحة متاحة.";
+}</code></pre>
+        </div>
+
+        <div class="callout-box warn">
+          <strong>⚠️ تنبيه تقني ذهبي ليوم المناقشة (مشكلة CORS والعمل بدون إنترنت):</strong>
+          لا تفتح ملف <code>index.html</code> بالنقر المزدوج (<code>file://</code>) عند تحميل مجلد <code>./model/</code> محليًا لأن المتصفح سيحجبه بسبب قيود الأمان <b>CORS</b>؛ شغّله دائمًا عبر خادم محلي (مثل <b>Live Server</b> في VS Code أو <code>python -m http.server</code>) مع حفظ نسخة محلية من مكتبات <code>tf.min.js</code> و<code>teachablemachine-image.min.js</code> ليعمل المشروع حتى لو انقطع الإنترنت.
+        </div>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>المهندس محمد محمود شاهين — مدرسة الشهيد أحمد صلاح الدين مالك الثانوية</h4>
+              <p>هل واجهتك مشكلة في تشغيل الكود أو تدريب النموذج؟ راسلني بصورة الخطأ لمساعدتك فورًا.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AF%D8%B9%D9%85%D9%8B%D8%A7%20%D8%AA%D9%82%D9%86%D9%8A%D9%8B%D8%A7%20%D9%81%D9%8A%20%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D9%88%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9.">💬 دعم تقني للأكواد عبر واتساب</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(6)">← السابق</button>
+          <span>صفحة 8 من 9</span>
+          <button class="nav-btn" onclick="openChapter(8)">التالي: المناقشة والـ FAQ →</button>
+        </div>
+      </article>
+
+      <!-- CHAPTER 9: PRESENTATION, FAQ & CHECKLIST -->
+      <article class="ebook-chapter" id="chapter-8">
+        <div class="chapter-header">
+          <div>
+            <span class="chapter-tag">الفصل 9 من 9 • الختام والأسئلة الحاسمة</span>
+            <h2>إستراتيجية العرض النهائي، بنك الأسئلة الشائعة (FAQ)، وقائمة الفحص</h2>
+          </div>
+          <div class="chapter-author-stamp">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div><strong style="display:block; color:#fff;">م. محمد محمود شاهين</strong><span style="color:var(--text-muted);">إدارة قلين التعليمية • 01043647668</span></div>
+          </div>
+        </div>
+
+        <h3>🎤 خطة العرض التقديمي في 7 – 10 دقائق + 3 تجارب حية</h3>
+        <p>جهزوا 10–12 شريحة منظمة: <b>العنوان ← المشكلة ← فكرة الحل ← مخطط النظام ← البيانات والنموذج ← 3 تجارب حية (ناجحة، صعبة بإضاءة/صياغة مختلفة، وخارج النطاق) ← نتائج الاختبار ← مثال خطأ ومعالجته ← القيود والخصوصية ← دور كل طالب</b>.</p>
+
+        <h3>❓ بنك الأسئلة الشائعة الحاسمة للطلاب وأولياء الأمور والمعلمين (FAQ)</h3>
+        <div class="faq-item">
+          <strong>1. هل درجة الـ 15 للمشروع تضاف لكل مرحلة أم للمشروع كاملًا؟</strong>
+          الـ 15 درجة هي إجمالي درجة المشروع البحثي الواحد للمادة على مدار العام ضمن سجل التقييمات والأداءات (100 درجة)، وليست 15 درجة لكل مرحلة.
+        </div>
+        <div class="faq-item">
+          <strong>2. هل يُشترط أن يتكون الفريق من 5 طلاب وأن يضم استبيانًا؟</strong>
+          لا؛ حجم الفريق (3–5 طلاب) والاستبيان الميداني تصورات تنظيمية مقترحة. المهم موافقة معلم المادة وتوثيق دور كل طالب.
+        </div>
+        <div class="faq-item">
+          <strong>3. هل مسموح استخدام ChatGPT أو أدوات الذكاء الاصطناعي في إعداد المشروع؟</strong>
+          نعم كأداة مساعدة لتوليد الأفكار ومراجعة الصياغة فقط، لكن يُمنع تسليم بحث مولّد بالكامل أو بيانات مزيفة؛ ويجب أن يفهم كل طالب كل سطر ونتيجة.
+        </div>
+        <div class="faq-item">
+          <strong>4. ما الفرق بين كتاب الطالب وكتاب التقييمات والأداءات في المادة؟</strong>
+          أصدرت الوزارة جزأين للشرح النظري والتطبيقات، وكتابًا ثالثًا للتقييمات والأداءات الأسبوعية والشهرية، ويمكن متابعة شروحاتها عبر منصاتنا المرفقة.
+        </div>
+        <div class="faq-item">
+          <strong>5. كيف يُقيَّم طلاب الدمج والمكفوفون في بند المشروع؟</strong>
+          لا تُحتسب درجة المشروع لطلاب الدمج والمكفوفين، وتُوزع الـ 15 درجة على بقية عناصر سجل التقييمات وفق توجيهات المدرسة.
+        </div>
+
+        <h3>✅ قائمة الفحص التفاعلية قبل التسليم (اضغط للتعليم)</h3>
+        <div id="checklistContainer">
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>1. تمت مراجعة السؤال البحثي واعتماده مع المعلم المشرف.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>2. التطبيق يعمل محليًا (Local Server) دون الحاجة لاتصال بالإنترنت.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>3. توجد نسخة احتياطية كاملة (الكود + البيانات + ملف README + التقرير).</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>4. جميع مصادر البيانات والمكتبات البرمجية موثقة بتواريخ الاطلاع.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>5. لا توجد أي بيانات شخصية (أسماء، هواتف، صور أشخاص) غير مصرح بها.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>6. النتائج في التقرير مبنية على اختبارات حقيقية وليست مفترضة.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>7. كل طالب في الفريق جاهز لشرح دوره وتشغيل التطبيق أمام اللجنة.</span></label>
+          <label class="checklist-item"><input type="checkbox" onchange="saveChecklist()" /><span>8. التقرير يعرض القيود والأخطاء والتحسينات المستقبلية بموضوعية.</span></label>
+        </div>
+        <p id="checklistStatus" style="font-weight:800; color:var(--electric-sky); margin-top:8px;">نسبة الجاهزية للمناقشة: 0%</p>
+
+        <div class="chapter-expert-footer">
+          <div class="expert-mini-profile">
+            <img src="https://cdn.jsdelivr.net/gh/mhshahen6/mh_photo@main/1770841296798.webp" alt="م. محمد شاهين" onerror="this.style.display='none'" />
+            <div>
+              <h4>أكاديمية المهندس محمد محمود شاهين — إدارة قلين التعليمية</h4>
+              <p>مدرسة الشهيد أحمد صلاح الدين مالك الثانوية • مستعدون لمراجعة مشروعكم وتأهيلكم للدرجة النهائية.</p>
+            </div>
+          </div>
+          <a class="expert-wa-cta" target="_blank" rel="noopener" href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%AC%D9%87%D9%91%D8%B2%D9%86%D8%A7%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%86%D8%A7%20%D9%88%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%AA%D9%87%20%D9%82%D8%A8%D9%84%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%85%D8%A7%D9%85%20%D8%A7%D9%84%D9%84%D8%AC%D9%86%D8%A9.">💬 احجز مراجعة ما قبل المناقشة</a>
+        </div>
+        <div class="chapter-nav-bar">
+          <button class="nav-btn" onclick="openChapter(7)">← السابق</button>
+          <span>صفحة 9 من 9</span>
+          <button class="nav-btn" onclick="printPDF()">🖨️ طباعة الكتاب كاملًا PDF</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <strong>❤️ المهندس محمد محمود شاهين — خبير البرمجة والذكاء الاصطناعي بالتربية والتعليم ❤️</strong><br />
+    إدارة قلين التعليمية • مدرسة الشهيد أحمد صلاح الدين مالك الثانوية<br />
+    واتساب الأكاديمية: 01043647668 | اتصال: 01029966799 — 01013077856
+  </footer>
+
+  <a class="floating-wa" target="_blank" rel="noopener"
+     href="https://wa.me/201043647668?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B4%D8%A7%D9%87%D9%8A%D9%86%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D9%88%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A.">
+    💬 اسأل م. محمد شاهين
+  </a>
+
+  <script>
+    let currentChapter = 0;
+    const totalChapters = 9;
+    let showAllMode = false;
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function scrollToHero() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openChapter(index) {
+      currentChapter = index;
+      if (showAllMode) {
+        toggleDrawer(false);
+        const target = document.getElementById('chapter-' + index);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      document.querySelectorAll('.ebook-chapter').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.drawer-item[data-ch], .toc-card[data-ch]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.ch) === index);
+      });
+      document.getElementById('readingProgress').style.width = Math.round(((index + 1) / totalChapters) * 100) + '%';
+      toggleDrawer(false);
+      document.getElementById('tocStrip').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleShowAllMode() {
+      showAllMode = !showAllMode;
+      document.body.classList.toggle('show-all-mode', showAllMode);
+      const btn = document.getElementById('modeToggleBtn');
+      btn.textContent = showAllMode
+        ? '📄 العودة إلى وضع التصفح فصلًا بفصل'
+        : '📚 عرض جميع الفصول متصلة (أو فصلًا بفصل)';
+      if (!showAllMode) openChapter(currentChapter);
+    }
+
+    document.getElementById('readingProgress').style.width = Math.round((1 / totalChapters) * 100) + '%';
+
+    // Bulletproof Full-Document Print Handling
+    let wasShowAllBeforePrint = false;
+
+    function prepareAllChaptersForPrint() {
+      wasShowAllBeforePrint = showAllMode;
+      document.body.classList.add('show-all-mode');
+      document.querySelectorAll('.ebook-chapter').forEach(ch => {
+        ch.style.display = 'block';
+        ch.style.opacity = '1';
+      });
+    }
+
+    function restoreAfterPrint() {
+      if (!wasShowAllBeforePrint) {
+        document.body.classList.remove('show-all-mode');
+        document.querySelectorAll('.ebook-chapter').forEach((ch, idx) => {
+          ch.style.display = '';
+          ch.style.opacity = '';
+          ch.classList.toggle('active', idx === currentChapter);
+        });
+      }
+    }
+
+    window.addEventListener('beforeprint', prepareAllChaptersForPrint);
+    window.addEventListener('afterprint', restoreAfterPrint);
+
+    function printPDF() {
+      toggleDrawer(false);
+      prepareAllChaptersForPrint();
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    // Copy Code
+    function copyCode(btn) {
+      const text = btn.closest('.code-box').querySelector('pre code').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerHTML;
+        btn.innerHTML = '✅ تم النسخ بنجاح';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = old; btn.classList.remove('copied'); }, 2000);
+      }).catch(() => alert('يرجى تحديد الكود ونسخه يدويًا.'));
+    }
+
+    // 100-Mark Simulator
+    function calcRecord() {
+      const v = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+      const total = Math.min(15, v('cProj')) + Math.min(20, v('cWeek')) + Math.min(15, v('cHw')) + Math.min(10, v('cBeh')) + Math.min(40, v('cMon'));
+      const out = document.getElementById('calcOutput');
+      out.innerHTML = total >= 60
+        ? `<span>المجموع الحالي: ${total} / 100</span><span style="color:#34d399;">✓ محقق لشرط الـ 60% لدخول امتحان الفرصة الأولى</span>`
+        : `<span>المجموع الحالي: ${total} / 100</span><span style="color:#f87171;">⚠️ أقل من 60% — متبقي ${60 - total} درجة للوصول لحد الأمان</span>`;
+    }
+
+    // Checklist
+    function saveChecklist() {
+      const boxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+      const states = [];
+      let count = 0;
+      boxes.forEach((box, idx) => {
+        states[idx] = box.checked;
+        box.closest('.checklist-item').classList.toggle('done', box.checked);
+        if (box.checked) count++;
+      });
+      localStorage.setItem('shahin_project_checklist', JSON.stringify(states));
+      const pct = Math.round((count / boxes.length) * 100);
+      document.getElementById('checklistStatus').textContent = `نسبة الجاهزية للمناقشة: ${pct}% (${count} من ${boxes.length})`;
+    }
+
+    (function loadChecklist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('shahin_project_checklist') || '[]');
+        document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach((box, i) => {
+          if (saved[i]) box.checked = true;
+        });
+        saveChecklist();
+      } catch (e) {}
+    })();
+
+    // Neural Network Canvas Background
+    (function initNeuralCanvas() {
+      const canvas = document.getElementById('neural-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, nodes = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(52, Math.floor((w * h) / 26000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.42, vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 2 + 1.2
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)'; ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 140) {
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 140) * 0.28})`;
+              ctx.lineWidth = 1; ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      resize(); draw();
+    })();
+  </script>
+</body>
+</html>
